@@ -4,11 +4,15 @@
 
 ## M1. AI 개발 기반 구축
 
+- [GitHub 마일스톤](https://github.com/jution113/medicall-server/milestone/1)
+- [Medicall Development 보드](https://github.com/users/jution113/projects/7)
+- [구현 및 검증 이슈 #7](https://github.com/jution113/medicall-server/issues/7)
+
 | 순서 | 작업 | 상태 | 완료 기준 |
 | --- | --- | --- | --- |
 | 1 | AI 작업 지침과 문서 구조 | 로컬 반영 | 개발 지침에서 작업 재개 절차, 로드맵, 설계 결정, 명세 위치를 확인할 수 있다. Codex와 Claude Code가 같은 개발 지침을 읽는다. |
-| 2 | 이슈·PR 템플릿과 검증 가이드 | 예정 | 이슈의 인수 기준마다 PR에서 실행 결과 또는 미검증 사유를 확인할 수 있다. Java 17과 Gradle 기준으로 기존 회귀 테스트 실행 방법을 확인할 수 있다. |
-| 3 | GitHub Projects·마일스톤·CI | 예정 | Medicall 저장소의 이슈를 마일스톤과 보드에서 추적하고, PR에서 Gradle 검증을 실행한 결과를 확인할 수 있다. |
+| 2 | 이슈·PR 템플릿과 검증 가이드 | 로컬 반영 | 이슈의 인수 기준마다 PR에서 실행 결과 또는 미검증 사유를 확인할 수 있다. Java 17과 Gradle 기준으로 기존 회귀 테스트 실행 방법을 확인할 수 있다. |
+| 3 | GitHub Projects·마일스톤·CI | PR 검증 대기 | Medicall 저장소의 이슈를 마일스톤과 보드에서 추적하고, PR에서 Gradle 빌드와 테스트 코드 컴파일 결과를 확인할 수 있다. |
 
 M1은 세 작업을 반영하고, 이슈에서 PR의 검증 결과까지 연결되는 흐름을 확인하면 완료한다. 이슈와 PR이 생성되면 해당 작업에 링크를 추가한다.
 
