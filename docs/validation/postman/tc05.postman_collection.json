@@ -1,0 +1,80 @@
+{
+  "info": {
+    "name": "Medicall TC-05",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "로컬 로그인",
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8080/api/v1/auth/local/login?role=BASIC",
+        "auth": {
+          "type": "noauth"
+        },
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('Access token issued', () => { const token = pm.response.json().accessToken; pm.expect(token).to.be.a('string').and.not.empty; pm.variables.set('tc05AccessToken', token); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "getMember with JWT",
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/members",
+        "auth": {
+          "type": "noauth"
+        },
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tc05AccessToken}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "getMember without JWT",
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/v1/members",
+        "auth": {
+          "type": "noauth"
+        },
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Access denied without JWT', () => pm.expect(pm.response.code).to.be.oneOf([401,403]));"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
