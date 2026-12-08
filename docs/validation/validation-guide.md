@@ -151,21 +151,4 @@ Postman의 `Medicall` 컬렉션에서 `로컬 로그인`과 `Member / getMember`
 ### 후속 검증 및 작업
 
 - 실제 Google OAuth 로그인, 클라이언트 통합 검증, DB 기반 전체 회귀 테스트는 미실행이다.
-- OAuth 제거와 대체 인증은 [Issue #16](https://github.com/jution113/medicall-server/issues/16)에서 완료했다. 아래 §9 참고.
-
-## 9. Google OAuth2 제거 및 관리자 발급 계정 로그인 (Issue #16)
-
-관련 ADR: [ADR-0001](../adr/0001-google-oauth2-removal-admin-issued-login.md)
-
-| ID | 인수 기준 | 검증 시나리오 | 기대 결과 | 검증 방법 | 실제 결과 |
-| --- | --- | --- | --- | --- | --- |
-| TC-01 | AC-01 | Google 설정 없이 Java 17 서버를 기동하고 이전 OAuth 경로를 호출 | 서버가 시작되고 Google 리다이렉트와 토큰 발급이 없다 | 기동·HTTP 확인 | PASS. `./gradlew bootRun --args='--spring.profiles.active=local --server.address=127.0.0.1'`로 기동, `GET /`이 200 |
-| TC-02 | AC-02 | 해시로 초기 등록한 관리자와 일반 사용자가 계정 발급 API를 호출하고 동일 이메일로 재등록 | 관리자만 신규 발급에 성공하고 일반 사용자 및 중복 요청은 거절된다 | 보안·저장소 통합 테스트 + 수동 검증 | PASS. `AuthControllerTest`(ADMIN 성공/비-ADMIN 403/중복 409) + 기존 시딩된 `local-test-admin`으로 수동 재현 |
-| TC-03 | AC-03 | 발급된 계정의 정상·오류 비밀번호로 로그인하고 토큰으로 보호 API 호출 | 올바른 자격 증명과 권한에만 접근을 허용하고 저장값은 해시다 | 로그인·권한·저장 테스트 | PASS. `AuthControllerTest`, 수동 검증(정상 로그인 200 / 오류 비밀번호 401 / `passwordHash`는 BCrypt 해시로 저장) |
-| TC-04 | AC-04 | local 및 비로컬 프로필에서 테스트 로그인 노출 여부와 JWT 재발급 확인 | 테스트 발급은 local에만 노출되고 기존 JWT 계약을 유지한다 | 프로필별 보안 및 JWT 회귀 테스트 | PASS(local만 확인). `LocalAuthControllerTest` 회귀 통과, `@Profile("local")` 유지 |
-| TC-05 | AC-05 | README와 검증 가이드에 따라 첫 관리자 등록과 사용자 로그인 재현 | 문서 절차와 서버 동작이 일치한다 | 로컬 수동 검증 및 문서 검토 | PASS. `AdminBootstrapInitializerTest`(단위) + README 절차대로 기존 시딩 관리자 경유 발급·로그인 수동 재현 |
-| TC-06 | AC-04 | 이메일·비밀번호 로그인 후 정상 JWT 사용, 재발급, 로그아웃 및 토큰 재사용 시도 | 로그인한 JWT가 정상 동작하고, 로그아웃 시 Redis에 만료 시간이 있는 블랙리스트가 기록된다. 로그아웃 후 액세스 토큰 사용과 리프레시 토큰 재발급은 거절된다 | 실제 JWT 필터와 테스트 Redis를 사용하는 API 통합 검증 | PASS. `AuthIntegrationTest`(실제 로컬 MySQL/Redis 사용) + 수동 curl 검증(로그아웃 후 ATK 401, 폐기된 RTK로 재발급 401) |
-
-- 회귀 검증: `./gradlew test` 전체 통과. `MemberControllerTest`, `LocalAuthControllerTest` 등 기존 테스트는 수정 없이 통과했다.
-- 구현 중 `JwtAuthenticationFilter`의 필터 등록 순서 문제(예외가 401로 변환되지 않고 그대로 전파됨)를 발견해 함께 수정했다. 자세한 내용은 ADR-0001 §2 참고.
-- 수동 검증(개발자): 기존 시딩된 `local-test-admin` 계정으로 로그인 → `POST /api/v1/auth/accounts`로 사용자 발급 → 발급 계정으로 로그인(앱/웹 양쪽) → 보호 API 호출 → 로그아웃 → 로그아웃한 ATK 재사용 및 폐기된 RTK 재발급 거절까지 전체 흐름을 확인했다. 테스트 중 생성한 데이터는 로컬 DB에서 정리했다.
+- OAuth 설정을 생략한 서버 기동은 별도로 확인한다. OAuth 제거와 대체 인증은 후속 작업으로 다룬다.
