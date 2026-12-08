@@ -35,7 +35,7 @@
           "인증, 인가"
         ],
         "summary": "RefreshToken 토큰 발급",
-        "description": "Header의 Authorization에 RefreshToken을 제출하면, 신규 RefreshToken을 발급합니다.",
+        "description": "Header의 Authorization에 RefreshToken을 제출하면, 신규 RefreshToken을 발급합니다. Authorization 헤더가 없으면 웹 로그인이 심어둔 rtk 쿠키를 대신 사용합니다.",
         "operationId": "reissueRefreshToken",
         "responses": {
           "200": {
@@ -62,7 +62,7 @@
           "인증, 인가"
         ],
         "summary": "AccessToken 발급",
-        "description": "Header의 Authorization에 RefreshToken을 담아 제출하면, 신규 AccessToken을 발급합니다.",
+        "description": "Header의 Authorization에 RefreshToken을 담아 제출하면, 신규 AccessToken을 발급합니다. Authorization 헤더가 없으면 웹 로그인이 심어둔 rtk 쿠키를 대신 사용합니다.",
         "operationId": "reissueAccessToken",
         "responses": {
           "200": {
@@ -335,25 +335,81 @@
       }
     },
     "/api/v1/auth/login": {
-      "get": {
+      "post": {
         "tags": [
           "인증, 인가"
         ],
-        "summary": "로그인",
-        "description": "Oauth 로그인을 위한 EndPoint를 반환합니다.",
+        "summary": "이메일·비밀번호 로그인",
+        "description": "관리자가 발급한 이메일·비밀번호로 로그인합니다. 웹 클라이언트(User-Agent에 wv가 없는 브라우저)는 accessToken을 바디로, refreshToken을 HttpOnly 쿠키(rtk)로 받습니다. 앱 클라이언트(User-Agent에 wv 포함)는 accessToken과 refreshToken을 모두 바디로 받습니다. 이메일 또는 비밀번호가 올바르지 않으면 401을 반환합니다.",
         "operationId": "login",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EmailLoginRequestDto"
+              }
+            }
+          },
+          "required": true
+        },
         "responses": {
           "200": {
             "description": "OK",
             "content": {
-              "*/*": {
+              "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/LoginResponseDto"
+                  "$ref": "#/components/schemas/EmailLoginResponseDto"
                 }
               }
             }
+          },
+          "401": {
+            "description": "Invalid email or password"
           }
         }
+      }
+    },
+    "/api/v1/auth/accounts": {
+      "post": {
+        "tags": [
+          "인증, 인가"
+        ],
+        "summary": "사용자 계정 발급",
+        "description": "인증된 관리자만 사용자 계정을 발급할 수 있습니다. role을 생략하면 BASIC으로 발급됩니다. 중복 이메일은 409로 거절됩니다. - [관리자] 기능",
+        "operationId": "createAccount",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AdminCreateAccountRequestDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminCreateAccountResponseDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "ADMIN이 아닌 사용자의 요청"
+          },
+          "409": {
+            "description": "이미 존재하는 이메일"
+          }
+        },
+        "security": [
+          {
+            "JWT Auth": []
+          }
+        ]
       }
     },
     "/api/v1/auth/refresh-token/{memberId}": {
@@ -582,16 +638,70 @@
           }
         }
       },
-      "LoginResponseDto": {
+      "EmailLoginRequestDto": {
         "type": "object",
         "properties": {
-          "message": {
+          "email": {
             "type": "string",
-            "example": "OAuth 로그인 URL 반환"
+            "example": "user@medicall.local"
           },
-          "loginUrl": {
+          "password": {
+            "type": "string"
+          }
+        }
+      },
+      "EmailLoginResponseDto": {
+        "type": "object",
+        "properties": {
+          "memberId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "accessToken": {
+            "type": "string"
+          },
+          "refreshToken": {
             "type": "string",
-            "example": "/oauth2/authorization/google"
+            "description": "웹 클라이언트는 HttpOnly 쿠키(rtk)로만 전달되어 이 필드가 생략됩니다."
+          }
+        }
+      },
+      "AdminCreateAccountRequestDto": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "example": "user@medicall.local"
+          },
+          "password": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "role": {
+            "type": "string",
+            "enum": ["BASIC", "VERIFIED", "ADMIN"],
+            "description": "생략하면 BASIC으로 발급됩니다."
+          }
+        }
+      },
+      "AdminCreateAccountResponseDto": {
+        "type": "object",
+        "properties": {
+          "memberId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "email": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "role": {
+            "type": "string",
+            "enum": ["BASIC", "VERIFIED", "ADMIN"]
           }
         }
       },
