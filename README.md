@@ -228,6 +228,20 @@ call_artifacts (통화 결과물, MongoDB)
 
 ---
 
+### 로컬 서버 실행
+
+1. `java -version`으로 JDK 17을 확인합니다.
+2. 테스트용 MySQL, Redis, MongoDB를 준비하고 로컬 프로필에 연결 설정을 지정합니다. 환경변수 이름은 [application.yaml](src/main/resources/application.yaml)을 참고합니다. 로컬 프로필에서 JPA가 스키마를 갱신할 수 있으므로 테스트 전용 DB를 사용합니다.
+3. 저장소 루트에서 Gradle Wrapper로 서버를 실행합니다.
+
+```sh
+./gradlew bootRun --args='--spring.profiles.active=local --server.address=127.0.0.1'
+```
+
+기동 로그를 확인한 뒤 다른 터미널에서 `curl -i http://127.0.0.1:8080/api/v1/auth/login`을 실행합니다. 기대 결과는 HTTP 200과 Google 로그인 경로를 담은 응답입니다.
+
+로컬 JWT 발급과 회원 조회는 Google 로그인 없이 실행할 수 있습니다. 로컬 프로필에도 OAuth2 설정이 연결돼 있으며, OAuth 설정을 생략한 상태의 서버 기동은 미검증입니다. [로컬 기동과 Postman 검증 가이드](docs/validation/validation-guide.md#8-로컬-서버-기동과-postman-검증)
+
 ## 9. 관련 레포지토리
 
 - [Medicall-Client](https://github.com/gdsc-konkuk/24-25-proj-Atempo-Client) — 구급대원 앱 (Flutter)

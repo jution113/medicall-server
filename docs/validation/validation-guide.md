@@ -129,3 +129,26 @@ AI가 수행한 검증을 개발자가 수행했다고 기록하지 않는다.
 - GitHub의 병합 필수 검사 설정은 별도 승인 후 적용한다. 필수 검사로 지정된 항목은 병합 전에 모두 통과해야 한다.
 
 관련 문서: [Git 컨벤션](../conventions.md), [AGENTS.md](../../AGENTS.md).
+
+## 8. 로컬 서버 기동과 Postman 검증
+
+### TC-04 · 로컬 서버 기동
+
+[README의 로컬 서버 실행 절차](../../README.md#로컬-서버-실행)에 따라 JDK 버전, 테스트 인프라, 서버 기동 로그와 로그인 경로 응답을 확인한다. 사용자가 로컬 서버 기동을 확인했고 TC-05도 `http://127.0.0.1:8080`에서 실행했다. 당시 JDK 버전과 의존 서비스별 연결 상태, OAuth 설정을 생략한 경우의 기동 결과는 별도로 확인하지 않았다.
+
+### TC-05 · 로컬 JWT로 보호 API 호출
+
+Postman의 `Medicall` 컬렉션에서 `로컬 로그인`과 `Member / getMember` 요청을 사용한다. URL은 `http://127.0.0.1:8080`에 맞춘다.
+
+| 순서 | 요청 | 인증 설정 | 실제 결과 |
+| --- | --- | --- | --- |
+| 1 | `POST /api/v1/auth/local/login?role=BASIC` | `No Auth`를 선택하고 수동 Authorization 헤더를 제거한다. 응답의 `accessToken`을 다음 요청에 전달한다. | HTTP 200, 액세스 토큰 발급 |
+| 2 | `GET /api/v1/members` | `Authorization: Bearer <accessToken>`을 전송한다. | HTTP 200 |
+| 3 | `GET /api/v1/members` | `No Auth`를 선택하고 수동 Authorization 헤더를 제거한다. | HTTP 403 |
+
+기존 요청을 바탕으로 만든 임시 로컬 컬렉션을 Postman CLI에서 실행해 요청 3건과 검증 조건 4개가 모두 통과했다. JWT 값은 결과에 남기지 않는다. [릴리스 PR의 검증 결과](https://github.com/jution113/medicall-server/pull/9)
+
+### 후속 검증 및 작업
+
+- 실제 Google OAuth 로그인, 클라이언트 통합 검증, DB 기반 전체 회귀 테스트는 미실행이다.
+- OAuth 설정을 생략한 서버 기동은 별도로 확인한다. OAuth 제거와 대체 인증은 후속 작업으로 다룬다.
