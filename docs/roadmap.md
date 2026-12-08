@@ -42,7 +42,7 @@ Java 17 Gradle 빌드와 테스트 코드 컴파일을 확인했다. [PR #8](htt
 | 순서 | 작업 | 상태 및 의존성 | 완료 기준 |
 | --- | --- | --- | --- |
 | 준비 | 로컬 작업 메모 정리 및 M2 계획 갱신 | 문서 검토 대기. [이슈 #14](https://github.com/jution113/medicall-server/issues/14) | 공개 로드맵에서 진행 순서와 완료 기준을 찾고, 비공개 참조는 Obsidian에서 확인할 수 있다. |
-| 1 | Google OAuth 제거 | 대체 인증 범위 결정 및 구현 이슈 등록 대기 | 승인한 인증 방식으로 보호 API를 검증할 수 있고, Google OAuth 설정 없이 서버가 기동한다. |
+| 1 | Google OAuth 제거 | 완료. [이슈 #16](https://github.com/jution113/medicall-server/issues/16) · [ADR-0001](adr/0001-google-oauth2-removal-admin-issued-login.md) | 승인한 인증 방식(관리자 발급 이메일·비밀번호 로그인)으로 보호 API를 검증할 수 있고, Google OAuth 설정 없이 서버가 기동한다. |
 | 2 | 순위와 활력징후의 더티 체킹 수정 | OAuth 작업 이후 착수. [이슈 #13](https://github.com/jution113/medicall-server/issues/13) | 값을 바꾸지 않으면 flush 후 UPDATE가 발생하지 않고, 실제 변경은 저장된다. |
 | 3 | 통합 회귀 검증 | 위 서버 변경의 구현 및 개별 검증 이후 | 서버 기동, 보호 API, 순위 조회 및 변경값 저장을 재검증하고 결과를 릴리스 기록에 남긴다. |
 
@@ -52,7 +52,7 @@ Java 17 Gradle 빌드와 테스트 코드 컴파일을 확인했다. [PR #8](htt
 
 ## 주요 기술적 의사결정과 검토 시점
 
-- OAuth 제거 전에 검증용 로컬 JWT만 유지할지, 실제 사용자용 대체 로그인을 함께 도입할지 결정한다.
+- OAuth 제거 시 검증용 로컬 JWT만 유지할지, 실제 사용자용 대체 로그인을 함께 도입할지 결정 필요 → 둘 다 유지하기로 결정(로컬 테스트 JWT 유지 + 관리자 발급 이메일·비밀번호 로그인 도입). [ADR-0001](adr/0001-google-oauth2-removal-admin-issued-login.md)
 
 ## 후속 작업
 

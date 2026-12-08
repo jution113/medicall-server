@@ -1,12 +1,17 @@
 package juton113.Medicall.global.auth;
 
 import io.jsonwebtoken.Claims;
+import juton113.Medicall.domain.member.Member;
+import juton113.Medicall.domain.member.MemberService;
 import juton113.Medicall.global.auth.dto.AccessTokenDto;
 import juton113.Medicall.global.auth.dto.RefreshTokenDto;
 import juton113.Medicall.global.auth.enums.TokenType;
 import juton113.Medicall.global.auth.jwt.TokenService;
+import juton113.Medicall.global.exception.CustomException;
 import juton113.Medicall.global.util.RedisService;
+import juton113.Medicall.global.util.enums.ErrorCode;
 import lombok.AllArgsConstructor;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -14,6 +19,16 @@ import org.springframework.stereotype.Service;
 public class AuthService {
     private final TokenService tokenService;
     private final RedisService redisService;
+    private final MemberService memberService;
+    private final PasswordEncoder passwordEncoder;
+
+    public Member authenticate(String email, String rawPassword) {
+        Member member = memberService.findMemberByEmailOptional(email)
+                .filter(m -> m.getPasswordHash() != null && passwordEncoder.matches(rawPassword, m.getPasswordHash()))
+                .orElseThrow(() -> new CustomException(ErrorCode.INVALID_CREDENTIALS));
+
+        return member;
+    }
 
     public void logout(String accessToken) {
         Claims claims = tokenService.parseToken(accessToken);

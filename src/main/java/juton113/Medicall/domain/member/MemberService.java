@@ -5,6 +5,7 @@ import juton113.Medicall.global.util.enums.ErrorCode;
 import juton113.Medicall.global.auth.enums.Role;
 import juton113.Medicall.global.exception.CustomException;
 import lombok.AllArgsConstructor;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -14,6 +15,7 @@ import java.util.Optional;
 @AllArgsConstructor
 public class MemberService {
     private final MemberRepository memberRepository;
+    private final PasswordEncoder passwordEncoder;
 
     @Transactional
     public Member findOrCreateMember(CreateMemberDto createMemberDto) {
@@ -106,7 +108,28 @@ public class MemberService {
         return memberRepository.findByEmail(email).orElseThrow(() -> new CustomException(ErrorCode.USER_NOT_FOUND));
     }
 
+    public Optional<Member> findMemberByEmailOptional(String email) {
+        return memberRepository.findByEmail(email);
+    }
+
     public Member findByMemberId(Long memberId) {
         return memberRepository.findById(memberId).orElseThrow(() -> new CustomException(ErrorCode.USER_NOT_FOUND));
+    }
+
+    public boolean existsByEmail(String email) {
+        return memberRepository.existsByEmail(email);
+    }
+
+    @Transactional
+    public Member createCredentialMember(String email, String rawPassword, String name, Role role) {
+        Member member = Member.builder()
+                .provider("credential")
+                .email(email)
+                .name(name)
+                .passwordHash(passwordEncoder.encode(rawPassword))
+                .role(role)
+                .build();
+
+        return memberRepository.save(member);
     }
 }

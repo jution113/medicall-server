@@ -250,7 +250,7 @@ Milestone의 Issue 완료율만으로 릴리스 여부를 결정하지 않는다
 - Java 17, Spring Boot 3.4.3, Spring Data JPA, Spring Security
 - MySQL 8.0 (AWS RDS), Redis (ElastiCache), MongoDB (DocumentDB)
 - Twilio Programmable Voice, AWS S3, Kakao Mobility API
-- Google OAuth2, JWT 인증, SSE 실시간 통신, Docker, GCP, Jenkins
+- 이메일·비밀번호 JWT 인증, SSE 실시간 통신, Docker, GCP, Jenkins
 
 ### 패키지 구조
 ```
@@ -265,7 +265,7 @@ juton113.Medicall
 │   ├── member/            # 구급대원/상황실 사용자
 │   └── reviewLog/         # 상황실 검토 로그 (다형적 관계)
 └── global/
-    ├── auth/              # JWT, OAuth2, Spring Security
+    ├── auth/              # JWT, 이메일·비밀번호 인증, Spring Security
     ├── config/            # Twilio, S3, Redis, CORS 등 설정
     ├── external/          # KakaoMobility, NemcApi 외부 API 클라이언트
     └── util/              # Redis 유틸, 공통 에러 코드

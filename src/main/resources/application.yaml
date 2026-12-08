@@ -5,16 +5,6 @@ spring:
     level:
       org.springframework: ${LOG_LEVEL_SECURITY}
       web: ${LOG_LEVEL_WEB}
-  security:
-    oauth2:
-      client:
-        registration:
-          google:
-            client-id: ${OAUTH_CLIENT_ID}
-            client-secret: ${OAUTH_CLIENT_SECRET}
-            authorization-grant-type: authorization_code
-            scope: profile, email
-            redirect-uri: ${OAUTH_REDIRECT_URI}
   datasource:
     url: ${DATABASE_URL}
     driver-class-name: com.mysql.cj.jdbc.Driver
@@ -44,6 +34,16 @@ jwt:
   secret: ${JWT_SECRET}
   access-token-expiration: ${JWT_ACCESS_TOKEN_EXPIRATION}
   refresh-token-expiration: ${JWT_REFRESH_TOKEN_EXPIRATION}
+
+security:
+  refresh-cookie:
+    secure: ${REFRESH_COOKIE_SECURE}
+    same-site: ${REFRESH_COOKIE_SAME_SITE}
+
+admin:
+  bootstrap:
+    email: ${ADMIN_BOOTSTRAP_EMAIL:}
+    password: ${ADMIN_BOOTSTRAP_PASSWORD:}
 
 twilio:
   account-sid: ${TWILIO_ACCOUNT_SID}

@@ -29,6 +29,8 @@ public enum ErrorCode {
 
     // Authorization-related exceptions
     ACCESS_DENIED("Access denied.", HttpStatus.FORBIDDEN),
+    INVALID_CREDENTIALS("Invalid email or password.", HttpStatus.UNAUTHORIZED),
+    DUPLICATE_EMAIL("Email already exists.", HttpStatus.CONFLICT),
 
     // Header-related exceptions
     AUTH_HEADER_MISSING("Authorization header is missing.", HttpStatus.UNAUTHORIZED),

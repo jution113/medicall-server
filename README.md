@@ -232,15 +232,28 @@ call_artifacts (통화 결과물, MongoDB)
 
 1. `java -version`으로 JDK 17을 확인합니다.
 2. 테스트용 MySQL, Redis, MongoDB를 준비하고 로컬 프로필에 연결 설정을 지정합니다. 환경변수 이름은 [application.yaml](src/main/resources/application.yaml)을 참고합니다. 로컬 프로필에서 JPA가 스키마를 갱신할 수 있으므로 테스트 전용 DB를 사용합니다.
-3. 저장소 루트에서 Gradle Wrapper로 서버를 실행합니다.
+3. 저장소 루트에서 Gradle Wrapper로 서버를 실행합니다. Google OAuth2 설정은 더 이상 필요하지 않습니다.
 
 ```sh
 ./gradlew bootRun --args='--spring.profiles.active=local --server.address=127.0.0.1'
 ```
 
-기동 로그를 확인한 뒤 다른 터미널에서 `curl -i http://127.0.0.1:8080/api/v1/auth/login`을 실행합니다. 기대 결과는 HTTP 200과 Google 로그인 경로를 담은 응답입니다.
+기동 로그를 확인한 뒤 다른 터미널에서 `curl -i http://127.0.0.1:8080/`을 실행해 HTTP 200을 확인합니다.
 
-로컬 JWT 발급과 회원 조회는 Google 로그인 없이 실행할 수 있습니다. 로컬 프로필에도 OAuth2 설정이 연결돼 있으며, OAuth 설정을 생략한 상태의 서버 기동은 미검증입니다. [로컬 기동과 Postman 검증 가이드](docs/validation/validation-guide.md#8-로컬-서버-기동과-postman-검증)
+### 첫 관리자 계정 등록
+
+서버 운영자는 `ADMIN_BOOTSTRAP_EMAIL`, `ADMIN_BOOTSTRAP_PASSWORD` 환경변수를 지정하고 서버를 기동하면 ADMIN 역할이 하나도 없을 때 해당 이메일·비밀번호로 관리자 계정이 1회성으로 생성됩니다. 이미 ADMIN이 존재하면 아무 동작도 하지 않으므로, 최초 기동 이후에는 두 환경변수를 제거해도 됩니다.
+
+```sh
+ADMIN_BOOTSTRAP_EMAIL=admin@example.com ADMIN_BOOTSTRAP_PASSWORD=change-me \
+  ./gradlew bootRun --args='--spring.profiles.active=local --server.address=127.0.0.1'
+```
+
+### 로그인 및 계정 발급 API
+
+- `POST /api/v1/auth/login` — `{"email":"...","password":"..."}`로 로그인합니다. 웹 클라이언트는 액세스 토큰을 응답 바디로, 리프레시 토큰을 `HttpOnly` 쿠키(`rtk`)로 받습니다. 앱 클라이언트(User-Agent에 `wv` 포함)는 두 토큰을 모두 바디로 받습니다.
+- `POST /api/v1/auth/accounts` — 인증된 ADMIN만 호출할 수 있습니다. `{"email":"...","password":"...","name":"...","role":"BASIC|VERIFIED|ADMIN"}`로 사용자 계정을 발급합니다. `role`을 생략하면 BASIC으로 발급됩니다. 중복 이메일은 409로 거절됩니다.
+- `POST /api/v1/auth/access-token`, `POST /api/v1/auth/refresh-token`은 기존과 동일하게 `Authorization: Bearer <refreshToken>` 헤더를 우선 사용하며, 헤더가 없으면 웹 로그인이 심어둔 `rtk` 쿠키를 대신 사용합니다.
 
 ## 9. 관련 레포지토리
 

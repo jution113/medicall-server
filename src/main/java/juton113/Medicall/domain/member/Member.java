@@ -26,6 +26,7 @@ public class Member extends BaseTimeEntity {
     String nickName;
     String email;
     String profileUrl;
+    String passwordHash;
 
     @Enumerated(EnumType.STRING)
     CertificationType certificationType;
@@ -45,6 +46,10 @@ public class Member extends BaseTimeEntity {
 
     public void updateRole(Role role) {
         this.role = role;
+    }
+
+    public void updatePassword(String passwordHash) {
+        this.passwordHash = passwordHash;
     }
 
     public void updateCertificationInfo(CertificationType certificationType, String certificationNumber) {
