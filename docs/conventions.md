@@ -5,6 +5,7 @@
 - `main`은 검증을 마친 `dev`를 병합하는 기본 브랜치로 유지한다.
 - `dev`는 작업 브랜치를 병합하고 통합 검증을 수행하는 브랜치로 유지한다.
 - 로드맵의 검증 가능한 작업 하나를 기준으로 Issue, 브랜치 및 PR을 구성한다.
+- 문서, 설정, CI, 유지보수, 릴리스를 포함한 모든 작업은 Issue 등록 또는 재사용, 등록된 Issue에 대한 사용자의 명시적 승인, 구현·검증 및 PR 작성·등록 순서로 진행한다.
 - 민감정보, 실제 환자 정보 및 병원 통화 기록, API 키, 생성물을 커밋하지 않는다.
   필요한 설정 예시는 비밀값 없이 제공한다.
 
@@ -111,12 +112,13 @@ Issue와 PR은 다음 영역별 Label을 공통으로 사용한다.
 - 기존에 동일한 작업의 Issue가 있으면 재사용한다.
 - Issue 등록 시 기존 Milestone을 지정한다. 배정 규칙은 [프로젝트 관리](project-management.md#milestone-관리)를 따른다.
 - 신규 Issue를 Medicall Development 보드에 추가하고, `Projects` 연결과 `Backlog` 상태를 확인한다. 기존 Issue를 재사용할 때도 보드 연결을 확인한다. 자세한 절차는 [프로젝트 관리](project-management.md#github-projects와-issue-관리)를 따른다.
-- Issue 등록 후 사용자에게 계획 검토를 요청한다. 계획 승인은 작업 브랜치 생성, 구현, 테스트, 원격 push 및 작업 PR 생성 권한을 포함한다.
+- Issue를 등록하거나 재사용할 때 사용자가 해당 Issue 번호와 현재 작업 범위를 승인했는지 확인한다. 승인 기록이 없으면 Issue 링크를 제시하고 승인을 기다린다. 계획 승인은 승인 범위의 작업 브랜치 생성, 구현, 테스트, 원격 push 및 PR 등록까지 포함한다.
 
 ### 4.4. Pull Request
 
 - 제목은 커밋 제목과 동일한 Conventional Commits 형식을 사용한다.
 - `.github/pull_request_template.md`를 사용한다.
+- 초안을 포함한 모든 PR은 등록된 관련 Issue의 현재 범위에 대한 사용자 승인 후에만 작성하고 등록한다. PR에 Issue 번호와 승인 근거를 연결한다. Issue 계획 승인과 PR 최종 병합 승인은 각각 확인한다.
 - 목적, 변경 범위, 관련 로드맵·ADR·Issue, 검증 결과,
   미검증 사항을 기록한다.
 - PR 등록 시 GitHub의 Milestone 필드에 해당 Milestone을 지정하고,
