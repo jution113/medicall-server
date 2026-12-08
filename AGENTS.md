@@ -137,6 +137,8 @@
 
 ## 7. 개발 워크플로우
 
+기능, 버그 수정, 리팩터링, 테스트, 문서, 설정, CI, 릴리스 및 GitHub 운영 변경은 **Issue 등록 또는 재사용 → 등록된 Issue에 대한 사용자의 명시적 승인 → 구현·검증 및 PR 작성·등록** 순서로 진행한다. 사용자에게 Issue 번호와 링크를 제시하고, 해당 Issue의 현재 범위를 승인했는지 확인할 때까지 구현과 PR 작성을 시작하지 않는다. 초안 PR도 이 절차를 따른다. 이슈 등록 전의 일반적인 작업 요청이나 Projects 상태를 Issue 승인으로 간주하지 않는다. 릴리스에는 범위와 통합 검증을 담은 별도 Issue가 필요하며, 그 Issue의 승인과 릴리스 PR의 최종 병합 승인은 별개다.
+
 ### 7.1. 작업 준비
 
 1. 로드맵에서 현재 작업, 관련 Milestone 및 선행 작업의
@@ -157,7 +159,7 @@
 1. 착수 시 Issue를 `In Progress`로 바꾸고 최신 `dev`에서 작업 브랜치를 생성한다.
 2. 승인된 계획에 따라 기능과 테스트를 구현하고 관련 자동화 테스트를 실행한다. 실패 원인을 분석하고 재검증한다.
 3. 요구사항, ADR, 주요 예외와 테스트 적절성을 자체 리뷰한다. 시스템 구조나 주요 데이터 흐름이 바뀌면 Obsidian의 Medicall 시스템 아키텍처 노트를 갱신한다.
-4. 자동화 테스트와 자체 리뷰를 마치면 작업 브랜치를 원격에 push하고 PR을 생성한다. 관련 Issue, ADR 및 Milestone을 연결하고 실제 결과와 개발자가 확인할 절차를 기록한다. 신규 PR도 [Medicall Development 보드](https://github.com/users/jution113/projects/7)에 추가하고 연결을 확인한다.
+4. 자동화 테스트와 자체 리뷰를 마치면 해당 Issue와 현재 범위의 승인 기록을 다시 확인한 뒤 작업 브랜치를 원격에 push하고 PR을 생성한다. 관련 Issue와 승인 기록, ADR 및 Milestone을 연결하고 실제 결과와 개발자가 확인할 절차를 기록한다. 신규 PR도 [Medicall Development 보드](https://github.com/users/jution113/projects/7)에 추가하고 연결을 확인한다.
 5. PR에 리뷰에 필요한 내용이 갖춰지면 Issue를 `In Review`로 바꾸고 개발자에게 리뷰를 요청한다.
 
 승인된 요구사항, 인수 기준 또는 주요 설계의 변경이 필요하면 해당 변경의 구현을 중단한다. 기존 Issue의 계획을 갱신하고 필요한 ADR을 검토한 뒤 개발자의 재승인을 받는다.
@@ -196,11 +198,11 @@ Issue 및 PR에 대한 개발자의 피드백은 GitHub 댓글과 리뷰를 기�
 
 #### Milestone 및 릴리스
 
-1. 관련 Milestone의 전체 작업 및 완료 기준을 확인한다.
+1. 관련 Milestone의 전체 작업 및 완료 기준을 확인하고, 등록된 릴리스 Issue의 범위에 대해 사용자의 명시적 승인을 받는다.
 2. 완료 조건을 충족하면 `docs/project-management.md`에 따라
    통합 및 회귀 검증을 수행한다.
 3. 통합 검증 통과 후 릴리스 PR 및 검증 결과를 준비한다.
-4. 사용자의 PR 생성 및 릴리스 병합 승인을 받는다. 생성한 릴리스 PR도 [Medicall Development 보드](https://github.com/users/jution113/projects/7)에 추가하고 연결을 확인한다.
+4. 릴리스 Issue의 승인을 확인한 뒤 릴리스 PR을 등록하고 [Medicall Development 보드](https://github.com/users/jution113/projects/7)에 연결한다. 사용자의 최종 릴리스 병합 승인은 등록된 PR의 검토 후 별도로 받는다.
 5. 승인 후 `dev`를 `main`에 merge commit 방식으로 병합하고 결과를 확인한다.
 6. 사용자 승인에 따라 Milestone을 종료하고 관련 상태를 갱신한다.
 
