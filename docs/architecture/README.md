@@ -1,6 +1,6 @@
 # Medicall 서버 아키텍처
 
-후속 작성용 목차. 상세 아키텍처는 노션 마스터 문서를, 기존 결정과 근거는 [ADR](../ARCHITECTURE.md)을 참고한다.
+후속 작성용 목차. 상세 아키텍처는 [개발 지침](../../AGENTS.md)에서 안내하는 Obsidian의 Medicall 시스템 아키텍처 노트를 참고한다. 기존 결정과 근거는 [ADR](../ARCHITECTURE.md)에 있다.
 
 ## 1. 시스템 개요
 
