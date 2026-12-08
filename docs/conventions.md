@@ -106,6 +106,7 @@ Issue와 PR은 다음 영역별 Label을 공통으로 사용한다.
 
 - `.github/ISSUE_TEMPLATE/feature.md` 또는 `.github/ISSUE_TEMPLATE/implementation.md`를 사용한다.
 - 작업 목적, 요구사항, 범위, 구현 계획, 인수 기준, 검증 계획 및 의존성을 기록한다.
+- API 계약에 영향이 있으면 추가·변경·제거하거나 호환성을 유지할 API와 클라이언트 영향을 Issue에 기록한다. 인수 기준은 검증 가능한 동작으로 작성하고 세부 요청·응답은 API 명세에 둔다.
 - 각 검증 시나리오에 고유 ID를 부여한다.
 - 기존에 동일한 작업의 Issue가 있으면 재사용한다.
 - Issue 등록 시 기존 Milestone을 지정한다. 배정 규칙은 [프로젝트 관리](project-management.md#milestone-관리)를 따른다.
@@ -122,6 +123,7 @@ Issue와 PR은 다음 영역별 Label을 공통으로 사용한다.
   등록 후 지정 값을 확인한다. 배정은 [프로젝트 관리](project-management.md#milestone-관리)를 따른다.
 - 작업 PR과 릴리스 PR을 생성한 직후 Medicall Development 보드에 추가하고, PR의 `Projects`에서 연결을 확인한다.
 - 작업 PR에서 `Refs #번호`로 관련 Issue를 참조한다. Issue의 인수 기준과 검증 시나리오 ID를 PR의 실제 결과에 대응시킨다.
+- API 계약에 영향이 있으면 PR에 실제 변경과 호환성 영향을 적고 관련 API 명세 및 테스트나 검증 ID를 연결한다. 영향이 없는 작업은 해당 없음으로 표시한다.
 - 자동화 테스트 및 AI 자체 리뷰를 마친 뒤 작업 PR을 생성한다. 개발자 코드 리뷰 및 수동 검증은 PR에서 진행한다.
 - 리뷰 수정은 기존 작업 브랜치에 추가 커밋으로 반영하고 같은 PR을 갱신한다. 수정 근거, 리뷰 이력 및 재검증 결과를 PR에 남긴다.
 - AI가 수행한 테스트 및 리뷰 결과와 개발자가 직접 확인한 결과를 구분한다.
