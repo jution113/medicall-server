@@ -255,8 +255,6 @@ ADMIN_BOOTSTRAP_EMAIL=admin@example.com ADMIN_BOOTSTRAP_PASSWORD=change-me \
 - `POST /api/v1/auth/accounts` — 인증된 ADMIN만 호출할 수 있습니다. `{"email":"...","password":"...","name":"...","role":"BASIC|VERIFIED|ADMIN"}`로 사용자 계정을 발급합니다. `role`을 생략하면 BASIC으로 발급됩니다. 중복 이메일은 409로 거절됩니다.
 - `POST /api/v1/auth/access-token`, `POST /api/v1/auth/refresh-token`은 기존과 동일하게 `Authorization: Bearer <refreshToken>` 헤더를 우선 사용하며, 헤더가 없으면 웹 로그인이 심어둔 `rtk` 쿠키를 대신 사용합니다.
 
-[로컬 기동과 Postman 검증 가이드](docs/validation/validation-guide.md#8-로컬-서버-기동과-postman-검증)
-
 ## 9. 관련 레포지토리
 
 - [Medicall-Client](https://github.com/gdsc-konkuk/24-25-proj-Atempo-Client) — 구급대원 앱 (Flutter)
