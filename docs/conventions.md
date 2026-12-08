@@ -5,6 +5,7 @@
 - `main`은 검증을 마친 `dev`를 병합하는 기본 브랜치로 유지한다.
 - `dev`는 작업 브랜치를 병합하고 통합 검증을 수행하는 브랜치로 유지한다.
 - 로드맵의 검증 가능한 작업 하나를 기준으로 Issue, 브랜치 및 PR을 구성한다.
+- 문서, 설정, CI, 유지보수, 릴리스를 포함한 모든 작업은 Issue 등록 또는 재사용, 등록된 Issue에 대한 사용자의 명시적 승인, 구현·검증 및 PR 작성·등록 순서로 진행한다.
 - 민감정보, 실제 환자 정보 및 병원 통화 기록, API 키, 생성물을 커밋하지 않는다.
   필요한 설정 예시는 비밀값 없이 제공한다.
 
@@ -106,22 +107,25 @@ Issue와 PR은 다음 영역별 Label을 공통으로 사용한다.
 
 - `.github/ISSUE_TEMPLATE/feature.md` 또는 `.github/ISSUE_TEMPLATE/implementation.md`를 사용한다.
 - 작업 목적, 요구사항, 범위, 구현 계획, 인수 기준, 검증 계획 및 의존성을 기록한다.
+- API 계약에 영향이 있으면 추가·변경·제거하거나 호환성을 유지할 API와 클라이언트 영향을 Issue에 기록한다. 인수 기준은 검증 가능한 동작으로 작성하고 세부 요청·응답은 API 명세에 둔다.
 - 각 검증 시나리오에 고유 ID를 부여한다.
 - 기존에 동일한 작업의 Issue가 있으면 재사용한다.
 - Issue 등록 시 기존 Milestone을 지정한다. 배정 규칙은 [프로젝트 관리](project-management.md#milestone-관리)를 따른다.
 - 신규 Issue를 Medicall Development 보드에 추가하고, `Projects` 연결과 `Backlog` 상태를 확인한다. 기존 Issue를 재사용할 때도 보드 연결을 확인한다. 자세한 절차는 [프로젝트 관리](project-management.md#github-projects와-issue-관리)를 따른다.
-- Issue 등록 후 사용자에게 계획 검토를 요청한다. 계획 승인은 작업 브랜치 생성, 구현, 테스트, 원격 push 및 작업 PR 생성 권한을 포함한다.
+- Issue를 등록하거나 재사용할 때 사용자가 해당 Issue 번호와 현재 작업 범위를 승인했는지 확인한다. 승인 기록이 없으면 Issue 링크를 제시하고 승인을 기다린다. 계획 승인은 승인 범위의 작업 브랜치 생성, 구현, 테스트, 원격 push 및 PR 등록까지 포함한다.
 
 ### 4.4. Pull Request
 
 - 제목은 커밋 제목과 동일한 Conventional Commits 형식을 사용한다.
 - `.github/pull_request_template.md`를 사용한다.
+- 초안을 포함한 모든 PR은 등록된 관련 Issue의 현재 범위에 대한 사용자 승인 후에만 작성하고 등록한다. PR에 Issue 번호와 승인 근거를 연결한다. Issue 계획 승인과 PR 최종 병합 승인은 각각 확인한다.
 - 목적, 변경 범위, 관련 로드맵·ADR·Issue, 검증 결과,
   미검증 사항을 기록한다.
 - PR 등록 시 GitHub의 Milestone 필드에 해당 Milestone을 지정하고,
   등록 후 지정 값을 확인한다. 배정은 [프로젝트 관리](project-management.md#milestone-관리)를 따른다.
 - 작업 PR과 릴리스 PR을 생성한 직후 Medicall Development 보드에 추가하고, PR의 `Projects`에서 연결을 확인한다.
 - 작업 PR에서 `Refs #번호`로 관련 Issue를 참조한다. Issue의 인수 기준과 검증 시나리오 ID를 PR의 실제 결과에 대응시킨다.
+- API 계약에 영향이 있으면 PR에 실제 변경과 호환성 영향을 적고 관련 API 명세 및 테스트나 검증 ID를 연결한다. 영향이 없는 작업은 해당 없음으로 표시한다.
 - 자동화 테스트 및 AI 자체 리뷰를 마친 뒤 작업 PR을 생성한다. 개발자 코드 리뷰 및 수동 검증은 PR에서 진행한다.
 - 리뷰 수정은 기존 작업 브랜치에 추가 커밋으로 반영하고 같은 PR을 갱신한다. 수정 근거, 리뷰 이력 및 재검증 결과를 PR에 남긴다.
 - AI가 수행한 테스트 및 리뷰 결과와 개발자가 직접 확인한 결과를 구분한다.
